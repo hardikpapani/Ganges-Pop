@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ganges Pop – Video Editor</title>
+<meta name="claude:search" content="Portfolio and promo website for a freelance video editor. Visitors watch a showreel, browse sample projects and services, and send a project enquiry through a contact form. Styled around an editing timeline. Similar to a creative freelancer landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#E9EEF2; --surface:#F7F9FB; --ink:#0F1B2D; --muted:#4A586B; --line:#C5CFDA;
+  --accent:#2F5BFF; --on-accent:#fff; --c1:#1FA39A; --c2:#F2A33A; --c3:#E5604D;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1726; --surface:#152238; --ink:#EAF0F7; --muted:#9FB0C6; --line:#2A3A55;
+    --accent:#7C98FF; --on-accent:#0E1726; --c1:#3CC9BE; --c2:#F6B85C; --c3:#F0806F;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1726; --surface:#152238; --ink:#EAF0F7; --muted:#9FB0C6; --line:#2A3A55;
+  --accent:#7C98FF; --on-accent:#0E1726; --c1:#3CC9BE; --c2:#F6B85C; --c3:#F0806F;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
+.logo{font:800 1.2rem "Bricolage Grotesque",sans-serif;text-decoration:none}
+nav a{margin-left:1.25rem;text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);padding:.85rem 1.5rem;border-radius:4px;font:700 1rem "DM Sans",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.hero{padding:4rem 0 2rem}
+.hero h1{font-size:clamp(2.6rem,8vw,5.6rem);font-weight:800;letter-spacing:-.03em;max-width:12em}
+.hero p{max-width:34em;color:var(--muted);font-size:1.2rem;margin:1.5rem 0 2rem}
+.hero .cta{display:flex;gap:.75rem;flex-wrap:wrap}
+.hero .name{font:800 clamp(1.3rem,3.5vw,1.8rem) "Bricolage Grotesque",sans-serif;white-space:nowrap;margin:0 0 1rem;color:var(--accent)}
+.logo{white-space:nowrap}
+
+/* timeline: the memorable element */
+.timeline{margin-top:3.5rem;position:relative;background:var(--surface);border:1px solid var(--line);padding:.75rem;overflow:hidden}
+.track{display:flex;gap:4px;margin-bottom:4px;height:34px}
+.track:last-child{margin-bottom:0}
+.clip{border-radius:3px;font:500 .72rem/34px "DM Sans",sans-serif;padding:0 .6rem;color:#0F1B2D;white-space:nowrap;overflow:hidden}
+.v1{background:var(--accent);color:var(--on-accent)} .v2{background:var(--c1)} .v3{background:var(--c2)} .v4{background:var(--c3)}
+.gap{background:transparent}
+.audio .clip{height:22px;line-height:22px;background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 5px);opacity:.9}
+.playhead{position:absolute;top:0;bottom:0;left:8%;width:2px;background:var(--ink);animation:scrub 9s ease-in-out infinite alternate}
+.playhead::before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-top-color:var(--ink)}
+@keyframes scrub{to{left:88%}}
+@media (prefers-reduced-motion:reduce){.playhead{animation:none}}
+
+section{padding:6rem 0}
+section h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:1.5rem}
+.reel{display:block;position:relative;aspect-ratio:16/9;background:var(--ink);color:var(--bg);text-decoration:none;display:grid;place-items:center;text-align:center}
+.reel .play{width:84px;height:84px;border-radius:50%;background:var(--accent);display:grid;place-items:center;margin:0 auto 1rem}
+.reel .play::after{content:"";border:14px solid transparent;border-left:22px solid var(--on-accent);margin-left:8px}
+.reel small{opacity:.75}
+.note{color:var(--muted);font-size:.95rem;margin-top:.75rem}
+
+.work{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.work li{display:grid;grid-template-columns:1fr 1.4fr;gap:1rem;align-items:baseline;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.work h3{font-size:1.5rem}
+.work p{margin:0;color:var(--muted)}
+.work a{font-weight:700;color:var(--accent)}
+@media (max-width:700px){.work li{grid-template-columns:1fr}}
+
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}
+.services h3{font-size:1.35rem;margin-bottom:.4rem;border-left:6px solid var(--accent);padding-left:.75rem}
+.services div:nth-child(2) h3{border-color:var(--c1)} .services div:nth-child(3) h3{border-color:var(--c2)} .services div:nth-child(4) h3{border-color:var(--c3)}
+.services p{margin:0;color:var(--muted)}
+
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem}
+@media (max-width:760px){.about{grid-template-columns:1fr}}
+.tools{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.5rem}
+.tools li{border:1px solid var(--ink);padding:.3rem .8rem;border-radius:99px;font-weight:500}
+
+.contact{background:var(--ink);color:var(--bg);}
+.contact .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem}
+@media (max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+.contact p{opacity:.85}
+.contact a{color:inherit}
+form{display:grid;gap:1rem}
+label{font-weight:500;display:grid;gap:.35rem}
+input,textarea,select{font:inherit;padding:.75rem;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:4px;width:100%}
+textarea{min-height:130px;resize:vertical}
+.status{min-height:1.5em;font-weight:500}
+footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#top">Ganges Pop</a>
+    <nav><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="name">Ganges Pop</div>
+      <h1>Video editing that keeps people watching.</h1>
+      <p>I cut YouTube videos, short-form clips and ads that hold attention from the first second to the last. Send me your footage and get back a finished edit.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Hire me for your next edit</a>
+        <a class="btn ghost" href="#reel">Watch my showreel</a>
+      </div>
+      <div class="timeline" aria-hidden="true">
+        <div class="track"><span class="clip v1" style="flex:3">Hook</span><span class="clip v2" style="flex:5">Interview</span><span class="clip v3" style="flex:2">B-roll</span><span class="clip v4" style="flex:4">Reveal</span><span class="clip v1" style="flex:3">Outro</span></div>
+        <div class="track"><span class="gap" style="flex:2"></span><span class="clip v3" style="flex:4">Titles</span><span class="clip v2" style="flex:3">Captions</span><span class="gap" style="flex:1"></span><span class="clip v4" style="flex:5">Colour grade</span></div>
+        <div class="track audio"><span class="clip" style="flex:1"></span></div>
+        <div class="playhead"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<section id="reel">
+  <div class="wrap">
+    <h2>Showreel</h2>
+    <!-- Replace the href below with your YouTube or Vimeo link -->
+    <a class="reel" href="https://youtube.com/shorts/g4qRU06ZqCo" target="_blank" rel="noopener">
+      <span><span class="play"></span><strong>Play my 30-second reel</strong><br><small>Opens on YouTube</small></span>
+    </a>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <ul class="work">
+      <li><h3>Travel vlog series</h3><p>Fast-paced story edits with sound design and colour grading. Views up after the new format.</p></li>
+      <li><h3>Product ad, 30 sec</h3><p>Motion graphics and punchy cuts for a social ad campaign.</p></li>
+      <li><h3>Reels and Shorts pack</h3><p>Ten vertical clips with captions, cut from one long interview.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2>What I do</h2>
+    <div class="services">
+      <div><h3>YouTube edits</h3><p>Full-length videos with pacing, music, captions and thumbnails notes.</p></div>
+      <div><h3>Reels and Shorts</h3><p>Vertical cuts built for Instagram, TikTok and YouTube Shorts.</p></div>
+      <div><h3>Ads and promos</h3><p>Short, sharp edits made to sell a product or event.</p></div>
+      <div><h3>Colour and sound</h3><p>Colour grading, audio cleanup and mixing to finish the job.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About me</h2>
+      <p>I'm a video editor who cares about the first three seconds and the last three. Write two or three lines here about your experience, the kind of creators or brands you've worked with, and how fast you usually deliver.</p>
+    </div>
+    <div>
+      <h3 style="margin-bottom:.75rem">Tools I use</h3>
+      <ul class="tools"><li>Premiere Pro</li><li>DaVinci Resolve</li><li>After Effects</li><li>CapCut</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's work together</h2>
+      <p>Tell me about your project: what it is, how long the footage is and when you need it. I reply within 24 hours.</p>
+      <p>Prefer email? <a href="mailto:gangespop@gmail.com">gangespop@gmail.com</a></p>
+    </div>
+    <form id="f">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Your email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Project type
+        <select name="type"><option>YouTube video</option><option>Reels / Shorts</option><option>Ad or promo</option><option>Something else</option></select>
+      </label>
+      <label>Project details<textarea name="msg" required></textarea></label>
+      <button class="btn" type="submit">Send message</button>
+      <div class="status" id="s" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<div class="wrap"><footer>© 2026 Ganges Pop. Video editor.</footer></div>
+
+<script>
+// Opens the visitor's email app with the message filled in.
+// Change this to your real email address.
+var TO = "gangespop@gmail.com";
+document.getElementById("f").addEventListener("submit", function(e){
+  e.preventDefault();
+  var d = new FormData(e.target);
+  var subject = "Video editing enquiry: " + d.get("type");
+  var body = "Name: " + d.get("name") + "\nEmail: " + d.get("email") + "\n\n" + d.get("msg");
+  var url = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  document.getElementById("s").textContent = "Opening your email app. If nothing opens, write to " + TO + ".";
+  window.location.href = url;
+});
+</script>
+</body>
+</html>
